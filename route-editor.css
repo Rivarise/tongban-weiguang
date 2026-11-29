@@ -1,0 +1,51 @@
+.route-workbench {display:flex;align-items:center;justify-content:space-between;gap:1rem;background:#f0e3ca;border:1px solid #d9c49e;padding:.9rem 1.2rem;border-radius:13px;margin:0 0 1.1rem}
+.route-workbench h3 {font-size:1.27rem}
+.route-workbench p {color:#675445;font-size:.9rem;margin:.25rem 0 0}
+.route-workbench > div:last-child,.route-tools {display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.route-tools {padding:.3rem 0 .65rem;border-bottom:1px solid #e5dcca}
+.route-filters {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin:0 0 .9rem}
+.route-filters label,.route-filters > div {display:flex;align-items:center;gap:.5rem;font-size:.87rem}
+.route-filters label {flex-wrap:wrap}
+.route-filters input {min-width:0;border:1px solid #d3c1a4;border-radius:7px;padding:.45rem .55rem;background:#fffaf0;color:#243653;font:inherit}
+#route-no-results {margin:.7rem 0;color:#675445}
+.route-editor {width:min(850px,calc(100% - 24px));background:#faf4e7}
+.route-editor label,.reading-options label {display:grid;gap:.27rem;align-content:start;color:#3b4350;font-size:.9rem;font-weight:650;min-width:0}
+.route-editor input,.route-editor select,.route-editor textarea,.reading-options select {width:100%;box-sizing:border-box;border:1px solid #d3c1a4;border-radius:7px;padding:.51rem .58rem;background:#fffaf0;color:#243653;font:inherit;min-width:0}
+.route-editor small {color:#705c48;font-size:.78rem;font-weight:400}
+.editor-top {display:grid;grid-template-columns:1.6fr 1fr;gap:.72rem;margin-bottom:.9rem}
+.editor-top label:last-child {grid-column:1/-1}
+.editor-cover {border:1px solid #ddd0bd;border-radius:9px;margin:0 0 1rem;padding:.65rem}
+.editor-cover legend {padding:0 .3rem;font-weight:700}
+#edit-route-cover {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem}
+#edit-route-cover button {min-width:0;border:1px solid #d9c8ad;border-radius:7px;background:#fffaf0;color:#3b4350;font:inherit;font-size:.78rem;padding:.22rem;text-align:center}
+#edit-route-cover img {display:block;width:100%;aspect-ratio:1.68;object-fit:cover;border-radius:4px;margin-bottom:.25rem}
+#edit-route-cover button[aria-pressed="true"] {border-color:#95663f;background:#efddbb}
+.editor-steps-heading,.editor-step-heading,.editor-footer {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.editor-steps-heading {margin:.7rem 0}
+.editor-steps-heading span {font-size:.88rem;color:#695640}
+#edit-step-list {display:grid;gap:.7rem}
+.editor-step {display:grid;gap:.65rem;padding:.7rem .85rem;border:1px solid #e0d2b9;border-radius:10px;background:#fffbf2}
+.editor-step-heading > div {display:flex;gap:.28rem;flex-wrap:wrap;justify-content:flex-end}
+.editor-step-heading button {padding:.2rem .48rem;min-height:34px;font-size:.78rem}
+.editor-step-heading button:disabled,#edit-add-step:disabled {opacity:.45;cursor:default}
+.step-destination {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.editor-footer {background:#faf4e7;position:sticky;bottom:-.9rem;padding:.65rem 0 0;margin-top:.6rem}
+.editor-footer > div {display:flex;gap:.45rem;align-items:center;margin-left:auto}
+.editor-footer #edit-route-status:empty {display:none}
+.editor-footer button {flex:none}
+#edit-route-status {color:#8c492d;font-size:.9rem}
+.reading-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.reading-preview {background:#f2e5cc;border-radius:8px;padding:.75rem 1rem;margin:.8rem 0;color:#2d3b51}
+.reader[data-reading-size="large"] #page-text,[data-reading-size="large"].reading-preview {font-size:1.25rem}
+.reader[data-reading-size="largest"] #page-text,[data-reading-size="largest"].reading-preview {font-size:1.52rem;line-height:1.66}
+.reader:is(:fullscreen,.projection-fallback)[data-reading-size="large"] #page-text {font-size:clamp(1.35rem,2.6vw,2.8rem)}
+.reader:is(:fullscreen,.projection-fallback)[data-reading-size="largest"] #page-text {font-size:clamp(1.55rem,3vw,3.25rem)}
+@media(max-width:680px) {
+  .route-workbench {flex-wrap:wrap}
+  #edit-route-cover {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:410px) {
+  .editor-top {grid-template-columns:1fr}
+  .reader-tools {gap:.25rem}
+  .reader-tools .projection {font-size:.72rem}
+}

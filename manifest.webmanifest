@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "童伴微光",
+  "short_name": "童伴微光",
+  "lang": "zh-CN",
+  "description": "每天读一个故事，画一张自己的画。",
+  "start_url": "./#books",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12223a",
+  "theme_color": "#12223a",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

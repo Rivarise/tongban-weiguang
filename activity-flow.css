@@ -1,0 +1,30 @@
+.examples-panel {margin:1.35rem 0 2rem}
+.examples-panel .room-heading {margin-bottom:.32rem}
+.examples-panel > p {color:#685849;font-size:.92rem;margin-bottom:.8rem}
+.example-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.example-grid article {min-width:0;overflow:hidden;border:1px solid #dfd0b8;background:#fffbf1;border-radius:11px}
+.example-art {aspect-ratio:5/3;background:#e7d3ad}
+.example-art canvas {display:block;width:100%;height:auto}
+.example-copy {padding:.8rem .85rem}
+.example-copy h4 {font:700 1.22rem/1.35 var(--serif);margin:0 0 .3rem;color:#263a55}
+.example-copy p {color:#685849;font-size:.88rem;margin:0 0 .7rem}
+.example-actions,.activity-buttons {display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.example-actions button {min-height:37px}
+#paint-recipe {border:1px solid #ddcfb4;background:#fff9eb;border-radius:8px;padding:.46rem .7rem;margin-top:.6rem;font-size:.9rem}
+#paint-recipe summary {cursor:pointer;font-weight:650;color:#34485c}
+#paint-recipe ol {margin:.42rem 0 .24rem;padding-left:1.25rem}
+#paint-recipe li {margin:.3rem 0}
+.activity-return,.route-wrap {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;border:1px solid #d6c4a4;border-radius:10px;padding:.75rem .9rem;margin:.75rem 0;background:#f3e6cd;color:#263b55}
+.activity-return p,.route-wrap p {margin:.16rem 0 0;font-size:.88rem;color:#665748}
+#route-next span {margin-right:.65rem;color:#685849;font-size:.86rem}
+.activity-return .reader-chip,.activity-return .ink-button {min-height:36px;white-space:nowrap}
+.reader-footer .activity-return {font-size:.9rem}
+.mood-dialog .activity-return,.lesson-dialog .activity-return {margin-top:1rem}
+#growth-sample-badge {display:inline-block;margin-right:.4rem;padding:.2rem .45rem;background:#fde1a626;border-radius:5px;color:#ffe2aa;font-size:.75rem}
+@media(max-width:820px) {.example-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px) {
+  .example-grid {grid-template-columns:1fr}
+  .example-copy {padding:.65rem .75rem}
+}
+@media print {.activity-return {display:none!important}}
+

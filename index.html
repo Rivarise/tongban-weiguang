@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e1a30">
+  <meta name="description" content="童伴微光是孩子可以自己读、自己画，也能和家人分享成长点滴的离线绘本应用。">
+  <title>童伴微光 · 把晚安送过山</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rooms.css">
+  <link rel="stylesheet" href="collage.css">
+  <link rel="stylesheet" href="journeys.css">
+  <link rel="stylesheet" href="growth.css">
+  <link rel="stylesheet" href="route-editor.css">
+  <link rel="stylesheet" href="activity-flow.css">
+  <link rel="stylesheet" href="mood-play.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <a class="skip" href="#books">跳到故事书架</a>
+  <header class="hero" id="top">
+    <img class="hero-art" id="hero-art" src="assets/hero.webp" alt="" fetchpriority="high">
+    <div class="hero-shade"></div>
+    <canvas id="flight" aria-hidden="true"></canvas>
+    <div class="masthead frame">
+      <a class="brand" href="#top" aria-label="童伴微光首页"><span class="brand-mark" aria-hidden="true">✦</span><span>童伴微光</span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#books">绘本</a>
+        <a href="#feelings">心情</a>
+
+        <a class="room-desktop" href="#journeys">共读路线</a><a class="room-desktop" href="#studio">画室</a>
+        <a class="room-desktop" href="#journal">成长手记</a>
+      </nav>
+      <button class="sound-switch" id="ambience" aria-pressed="false" type="button"><span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i></span><span id="ambience-label">开启音景</span></button>
+    </div>
+    <div class="frame hero-content">
+      <p class="hero-kicker"><span></span>离线学前公益绘本</p>
+      <h1>把晚安<br class="mobile-break">送过山</h1>
+      <p class="hero-description">天黑了，小禾想把一句晚安<br>送给山那头的人。</p>
+      <button type="button" class="gold-button" id="light-window" aria-pressed="false"><span aria-hidden="true">✦</span>点亮这扇窗</button>
+    </div>
+    <button class="window-spot" id="window-spot" type="button" tabindex="-1" aria-label="点亮画里的窗户"><span></span></button>
+    <div class="frame hero-foot"><a href="#books" class="scroll-cue">翻阅绘本<span class="scroll-line" aria-hidden="true"></span></a><span class="hero-caption" aria-hidden="true">给远方，留一盏灯。</span></div>
+  </header>
+
+  <main>
+    <nav class="room-nav" aria-label="应用导航" hidden><a href="#top">✦ 童伴微光</a><div><a href="#books">书架</a><a href="#journeys">路线</a><a href="#studio">画室</a><a href="#journal">成长手记</a></div></nav>
+    <section class="shelf frame" id="books" aria-labelledby="shelf-title">
+      <div class="section-heading shelf-heading">
+        <div><p class="section-label"><span aria-hidden="true">✦</span> 一起读</p><h2 id="shelf-title">故事书架</h2><p class="section-copy">4 本绘本 · 32 页 · 逐页普通话朗读。适合 3–6 岁孩子共读。</p></div>
+        <div class="filter-row" role="group" aria-label="按主题筛选故事">
+          <button type="button" data-filter="全部" aria-pressed="true">全部</button>
+          <button type="button" data-filter="亲情" aria-pressed="false">亲情</button>
+          <button type="button" data-filter="自然" aria-pressed="false">自然</button>
+          <button type="button" data-filter="陪伴" aria-pressed="false">陪伴</button>
+        </div>
+      </div>
+      <a class="journey-entry" href="#journeys"><span>共读路线</span><strong>选一条路线，把绘本读成一张画</strong><span>去挑路线</span></a><div class="story-grid">
+        <button type="button" class="story-card" data-story="night" data-category="亲情">
+          <img src="assets/draw.webp" alt="" width="800" height="520">
+          <span class="card-scrim"></span><span class="story-card-content"><span class="story-category">亲情 · 10 页</span><strong>把晚安送过山</strong><span class="story-subtitle" data-caption="一封画出来的晚安">一封画出来的晚安</span></span><span class="story-open" aria-hidden="true">✦</span>
+        </button>
+        <button type="button" class="story-card" data-story="wind" data-category="自然">
+          <img src="assets/field.webp" alt="" width="800" height="520">
+          <span class="card-scrim"></span><span class="story-card-content"><span class="story-category">自然 · 8 页</span><strong>等风来的小风车</strong><span class="story-subtitle" data-caption="草在摇，风在哪里？">草在摇，风在哪里？</span></span><span class="story-open" aria-hidden="true">✦</span>
+        </button>
+        <button type="button" class="story-card" data-story="bench" data-category="陪伴">
+          <img src="assets/bench.webp" alt="" width="800" height="520">
+          <span class="card-scrim"></span><span class="story-card-content"><span class="story-category">陪伴 · 8 页</span><strong>门口的小长凳</strong><span class="story-subtitle" data-caption="今天，故事往哪里讲？">今天，故事往哪里讲？</span></span><span class="story-open" aria-hidden="true">✦</span>
+        </button>
+        <button type="button" class="story-card" data-story="seed" data-category="自然">
+          <img src="assets/seed-cover.webp" alt="" width="800" height="520">
+          <span class="card-scrim"></span><span class="story-card-content"><span class="story-category">自然 · 6 页</span><strong>种下一小片春天</strong><span class="story-subtitle" data-caption="花盆里一件很小的事">花盆里一件很小的事</span></span><span class="story-open" aria-hidden="true">✦</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="reader-section" id="read" aria-labelledby="reader-title">
+      <div class="frame">
+        <div class="reader" aria-describedby="reader-tip">
+          <div class="reader-picture" id="reader-picture"><img id="reader-image" src="assets/hero.webp" alt="蓝色山谷中的村庄，屋子里的灯陆续亮起。"><div class="reader-image-label" aria-hidden="true"><span>✦</span> 童伴微光</div></div>
+          <div class="reader-paper" id="reader-paper">
+            <div class="reader-top">
+              <span><span id="reader-category">亲情绘本</span><span class="chapter-name" id="chapter-name">窗边</span></span>
+              <div class="reader-tools"><button type="button" class="projection" id="reading-settings">设置</button><button type="button" class="projection" id="contents">目录</button><button type="button" class="projection" id="projection" aria-pressed="false">投屏阅读</button></div>
+            </div>
+            <div class="reader-text" aria-live="polite">
+              <h2 id="reader-title" tabindex="-1">把晚安送过山</h2><p class="page-title" id="page-title">村子慢慢暗下来</p>
+              <p id="page-text">太阳落到了山后。路上的脚步声少了，一扇一扇窗子亮起来。小禾站在家门口，数到第七扇窗，听见奶奶叫她回屋。</p>
+            </div>
+            <div class="reader-footer">
+              <div class="page-meter" aria-hidden="true"><span id="page-meter"></span></div>
+              <div class="reader-bottom">
+                <div class="reader-controls">
+                  <button type="button" id="page-prev" aria-label="上一页" disabled><span aria-hidden="true">‹</span></button>
+                  <span id="page-count" aria-live="polite">1 / 10</span>
+                  <button type="button" id="page-next" aria-label="下一页"><span aria-hidden="true">›</span></button>
+                </div>
+                <div class="narration-controls">
+                  <button type="button" id="read-aloud" class="reader-chip" aria-pressed="false">朗读本页</button>
+                  <button type="button" id="continuous" class="reader-chip" aria-pressed="false">连读</button>
+                </div>
+              </div>
+              <div class="reader-actions" id="reader-actions" hidden>
+                <button class="ink-button" id="practice" type="button" hidden>一起想一想</button>
+                <button class="reader-chip" id="postcard" type="button" hidden>做一张明信片</button>
+                <button class="reader-chip" id="story-lesson" type="button" hidden>和家人一起玩</button>
+                <button class="reader-chip" id="story-draw" type="button" hidden>画一个续篇</button>
+              </div>
+              <p class="audio-status" id="audio-status" role="status" hidden></p>
+            </div>
+            <audio id="narration" preload="none"></audio>
+          </div>
+        </div>
+        <p id="reader-tip" class="reader-tip">可用键盘左右键翻页。再次从书架打开，会回到上次的页码。</p>
+      </div>
+    </section>
+
+    <section class="mood-section" id="feelings" aria-labelledby="mood-title">
+      <div class="frame mood-layout">
+        <div class="mood-intro">
+          <p class="section-label"><span aria-hidden="true">✦</span> 心情小驿站</p>
+          <h2 id="mood-title">今天，<br>心里是什么天气？</h2>
+          <p class="section-copy">选一种此刻的感受。可以读一句话，也可以和身边的大人说说。</p>
+          <div class="feeling-picker" role="group" aria-label="选择此刻的心情">
+            <button type="button" data-feeling="missing" aria-pressed="true"><span aria-hidden="true">☾</span>想念</button>
+            <button type="button" data-feeling="happy" aria-pressed="false"><span aria-hidden="true">☀</span>开心</button>
+            <button type="button" data-feeling="sad" aria-pressed="false"><span aria-hidden="true">☂</span>难过</button>
+            <button type="button" data-feeling="anger" aria-pressed="false"><span aria-hidden="true">ϟ</span>生气</button>
+          </div>
+        </div>
+        <div class="feeling-card" id="feeling-card" data-tone="missing" aria-live="polite">
+          <div class="feel-atmosphere" aria-hidden="true"><span id="feeling-symbol">☾</span><i></i><i></i><i></i></div>
+          <div class="feeling-message"><h3 id="feeling-title">今天，我想你了。</h3><p id="feeling-text">想到一个人时，可以画一画今天发生的小事，等你想分享的时候再拿出来。</p><button class="gold-button" id="mood-action">把灯摆在想念的地方</button></div>
+        </div>
+      </div>
+    </section>
+
+
+<section class="app-room frame" id="studio" hidden aria-labelledby="studio-title">
+  <div class="studio-cover"><img src="assets/studio.webp" alt="小禾用蜡笔画画，墙上挂着窗灯、纸船和嫩芽三幅纸画。"><div><p class="section-label">童伴微光 · 创作</p><h2 id="studio-title">小禾的画室</h2><p>挑一张纸，把故事画成自己的样子。</p><button class="gold-button" id="new-work" type="button">翻开新画纸</button></div></div>
+  <section class="examples-panel" aria-labelledby="examples-title"><div class="room-heading"><h3 id="examples-title">试试这三种玩法</h3></div><p>打开示例就能改。存入作品册后，它会成为你的一幅画。</p><div id="example-grid" class="example-grid"></div></section><div class="room-heading"><h3>我的作品册</h3><span id="work-count"></span></div><p id="work-empty">第一张画纸已经准备好了。作品保存在当前浏览器，可以再打开接着画。</p><div id="gallery" class="gallery"></div>
+</section>
+<section class="app-room frame" id="journal" hidden aria-labelledby="journal-title">
+  <header class="journal-hero"><img src="assets/route-journal.webp" alt=""><div><p class="section-label">童伴微光 · 记录</p><h2 id="journal-title">成长手记</h2><p>读过的书、画过的画和完成的小事，都能回看，也能分享给家人。</p><a class="gold-button" href="#journeys">去挑一条路线</a></div></header>
+  <div class="journal-stats" id="journal-stats" aria-labelledby="journal-summary-label"><h3 id="journal-summary-label"></h3><div><strong id="journal-days">0</strong><span>有活动的天数</span></div><div><strong id="journal-reads">0</strong><span>书页记录</span></div><div><strong id="journal-works">0</strong><span>幅作品</span></div><div><strong id="journal-steps">0</strong><span>个路线活动</span></div></div>
+  <div class="journal-layout"><div class="calendar-panel"><div class="room-heading"><button class="reader-chip" id="month-prev" aria-label="上个月">‹</button><h3 id="month-label"></h3><button class="reader-chip" id="month-next" aria-label="下个月">›</button></div><div class="week-label" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div id="calendar" class="day-grid"></div><div class="calendar-foot"><p class="calendar-key">金点表示当天有记录。</p><button class="reader-chip" id="journal-today">回到今天</button></div></div>
+  <div class="day-panel"><div class="day-heading"><h3 id="day-label"></h3><button class="reader-chip" id="share-growth">做张成长小报</button><button class="reader-chip" id="growth-example">看示例</button></div><div id="journal-filter" class="journal-filter" aria-label="记录类型"><button class="reader-chip" data-activity="all" aria-pressed="true">全部</button><button class="reader-chip" data-activity="days" aria-pressed="false">绘本</button><button class="reader-chip" data-activity="works" aria-pressed="false">作品</button><button class="reader-chip" data-activity="moods" aria-pressed="false">心情</button><button class="reader-chip" data-activity="steps" aria-pressed="false">路线</button></div><div id="day-events"></div></div></div>
+  <div class="backup-row"><div><h3>带走手记和作品</h3><p>备份包含作品、书签、阅读记录和路线进度。导入会合并记录，已有同编号作品保留本机版本。</p></div><div><button class="reader-chip" id="backup">导出备份</button><button class="reader-chip" id="restore">导入备份</button><input type="file" id="restore-file" accept=".json,application/json" hidden></div></div>
+  <p role="status" id="journal-status"></p>
+  <button type="button" id="install-app" class="reader-chip" hidden>安装童伴微光</button>
+</section>
+  <section class="app-room frame" id="journeys" hidden aria-labelledby="journey-title">
+  <header class="journey-heading"><div><p class="section-label">一起读 · 一起做</p><h2 id="journey-title">共读路线</h2><p class="section-copy">从一个故事出发，分几次把它读、画、聊完。</p></div><a class="reader-chip" href="#journal">查看我的手记</a></header>
+  <div class="route-workbench"><div><h3>把自己的小事编进去</h3><p>自己挑绘本、画纸和互动，也可以加一件家里要做的事。</p></div><div><button class="ink-button" id="route-new" type="button">自编路线</button><button class="reader-chip" id="route-import" type="button">导入路线</button><input id="route-import-file" type="file" accept=".json,application/json" hidden></div></div>
+  <div class="route-filters" aria-label="筛选路线"><label for="route-search">搜索路线<input id="route-search" type="search" placeholder="输入路线名或活动"></label><div><button class="reader-chip" data-route-filter="all" aria-pressed="true">全部路线</button><button class="reader-chip" data-route-filter="custom" aria-pressed="false">我的路线</button></div></div>
+  <div id="route-grid" class="route-grid"></div>
+  <p id="route-no-results" hidden>这里还没有符合条件的路线。</p>
+  <section id="route-detail" class="route-detail" hidden aria-labelledby="route-name">
+    <div class="route-detail-head"><div><p class="section-label" id="route-age"></p><h3 id="route-name" tabindex="-1"></h3></div><p id="route-progress" aria-live="polite"></p></div>
+    <div class="route-tools"><button class="reader-chip" id="route-edit" hidden>编辑路线</button><button class="reader-chip" id="route-copy">复制到自编路线</button><button class="reader-chip" id="route-export">导出路线</button><button class="reader-chip" id="route-remove" hidden>删除自编路线</button></div>
+    <div class="route-wrap" id="route-next" hidden><div><span>接下来</span><strong id="route-next-title"></strong></div><button id="route-next-go" class="ink-button" type="button">继续</button></div>
+    <ol id="route-steps" class="route-steps"></ol><div class="route-wrap" id="route-wrap" hidden><div><strong id="route-wrap-title">带走今天的成果</strong><p>在成长手记里选作品和记录，做成小报发给家人。</p></div><a class="reader-chip" href="#journal">去成长手记</a></div>
+  </section>
+  <details id="family-games" class="family-games"><summary>在家一起玩 · 6 张活动卡</summary><div class="lesson-list">
+          <button type="button" data-lesson="letter"><span><strong>画一盏灯</strong><small>绘画表达</small></span><span>15 分钟</span></button>
+          <button type="button" data-lesson="wind"><span><strong>在家里找风</strong><small>自然观察</small></span><span>15 分钟</span></button>
+          <button type="button" data-lesson="bench"><span><strong>坐下来，接一句</strong><small>语言接龙</small></span><span>10 分钟</span></button>
+          <button type="button" data-lesson="seed"><span><strong>今天冒出来了什么</strong><small>连续观察</small></span><span>每天 5 分钟</span></button>
+          <button type="button" data-lesson="weather"><span><strong>我的心情天气</strong><small>情绪辨识</small></span><span>12 分钟</span></button>
+          <button type="button" data-lesson="postcards"><span><strong>给明天的明信片</strong><small>一起读故事</small></span><span>10 分钟</span></button>
+        </div></details><p id="journey-status" role="status"></p>
+</section>
+
+  </main>
+  <aside class="activity-return" id="activity-return" hidden aria-label="当前路线活动">
+    <div><strong id="flow-title"></strong><p id="flow-status" role="status"></p></div>
+    <div class="activity-buttons"><button class="reader-chip" id="flow-return" type="button">返回路线</button><button class="ink-button" id="flow-draw-again" type="button" hidden>打开画纸</button><button class="ink-button" id="flow-complete" type="button" hidden>完成并返回</button></div>
+  </aside>
+  <nav class="dock" aria-label="手机导航">
+    <a href="#books"><span class="dock-icon" aria-hidden="true"><img src="assets/nav-books.webp" alt="" width="27" height="27" data-dock-layer="default"><img src="assets/nav-books-active.webp" alt="" width="27" height="27" data-dock-layer="active"></span>书架</a>
+    <a href="#journeys"><span class="dock-icon" aria-hidden="true"><img src="assets/nav-journeys.webp" alt="" width="27" height="27" data-dock-layer="default"><img src="assets/nav-journeys-active.webp" alt="" width="27" height="27" data-dock-layer="active"></span>路线</a>
+    <a href="#feelings"><span class="dock-icon" aria-hidden="true"><img src="assets/nav-feelings.webp" alt="" width="27" height="27" data-dock-layer="default"><img src="assets/nav-feelings-active.webp" alt="" width="27" height="27" data-dock-layer="active"></span>心情</a>
+    <a href="#studio"><span class="dock-icon" aria-hidden="true"><img src="assets/nav-studio.webp" alt="" width="27" height="27" data-dock-layer="default"><img src="assets/nav-studio-active.webp" alt="" width="27" height="27" data-dock-layer="active"></span>画室</a>
+    <a href="#journal"><span class="dock-icon" aria-hidden="true"><img src="assets/nav-growth.webp" alt="" width="27" height="27" data-dock-layer="default"><img src="assets/nav-growth-active.webp" alt="" width="27" height="27" data-dock-layer="active"></span>成长</a>
+  </nav>
+  <dialog class="dialog route-editor" id="route-editor" aria-labelledby="edit-route-heading">
+    <form id="edit-route-form">
+      <div class="dialog-heading"><h2 id="edit-route-heading">自编路线</h2><button class="icon-close" type="button" id="edit-route-close" aria-label="关闭路线编辑器">×</button></div>
+      <div class="editor-top">
+        <label for="edit-route-name">路线名称<input id="edit-route-name" maxlength="36" required placeholder="例如 周末和爷爷一起找春天"></label>
+        <label for="edit-route-age"><span>给谁玩 <small>选填</small></span><input id="edit-route-age" maxlength="22" placeholder="例如 4–6 岁、和家人一起"></label>
+        <label for="edit-route-intro"><span>路线简介 <small>选填</small></span><textarea id="edit-route-intro" maxlength="140" rows="2" placeholder="做完这条路线，想一起记住什么？"></textarea></label>
+      </div>
+      <fieldset class="editor-cover"><legend>路线封面</legend><div id="edit-route-cover"></div></fieldset>
+      <div class="editor-steps-heading"><h3>安排活动</h3><span id="edit-step-count"></span></div>
+      <div id="edit-step-list"></div>
+      <footer class="editor-footer"><p id="edit-route-status" role="status"></p><div><button class="reader-chip" id="edit-add-step" type="button">＋ 加一步</button><button class="ink-button" id="edit-route-save" type="submit">保存路线</button></div></footer>
+    </form>
+  </dialog>
+  <dialog class="dialog" id="reading-dialog" aria-labelledby="reading-dialog-title">
+    <div class="dialog-heading"><h2 id="reading-dialog-title">阅读设置</h2><button type="button" class="icon-close" data-close aria-label="关闭阅读设置">×</button></div>
+    <div class="reading-options"><label>正文字号<select id="read-size"><option value="medium">标准</option><option value="large">大字</option><option value="largest">特大字</option></select></label><label>朗读速度<select id="read-speed"><option value="0.65">0.65 倍 · 很慢</option><option value="0.8">0.8 倍 · 慢一点</option><option value="1">1 倍 · 标准</option><option value="1.15">1.15 倍 · 快一点</option></select></label></div>
+    <p class="reading-preview" id="read-settings-preview">今天，我想把晚安送过山。</p><button id="reading-done" class="ink-button" type="button">完成</button>
+  </dialog>
+  <dialog class="dialog growth-dialog" id="growth-dialog" aria-labelledby="growth-dialog-title">
+    <div class="dialog-heading"><h2 id="growth-dialog-title">做一张成长小报</h2><button class="icon-close" type="button" data-close aria-label="关闭成长小报">×</button></div>
+    <div class="growth-layout">
+      <div class="growth-controls">
+        <p id="growth-date-label"></p>
+        <label for="growth-note">想对家人说的话 <small>选填</small></label>
+        <textarea id="growth-note" maxlength="60" rows="3" placeholder="今天有一件小事想告诉你……"></textarea>
+        <label for="growth-art">带上一幅画</label><select id="growth-art"></select>
+        <fieldset id="growth-options"><legend>挑几条成长记录 <small>最多 4 条</small></legend><div id="growth-checks"></div></fieldset>
+      </div>
+      <article class="growth-preview" aria-label="成长小报预览">
+        <header><img src="assets/route-journal.webp" alt=""><span>童伴微光</span><h3>成长小报</h3><span id="growth-sample-badge" hidden>玩法示例</span><time id="growth-preview-date"></time></header>
+        <figure id="growth-art-figure" hidden><div id="growth-art-preview"></div><figcaption id="growth-art-title"></figcaption></figure>
+        <p id="growth-preview-note" hidden></p>
+        <ul id="growth-preview-readings" hidden></ul>
+        <p id="growth-preview-empty">挑选记录或写一句话，预览就会更新。</p>
+      </article>
+    </div>
+    <p id="growth-status" role="status"></p>
+    <footer class="growth-actions"><button id="growth-export" class="ink-button">保存小报图片</button><button id="growth-share-native" class="reader-chip" hidden>分享给家人</button></footer>
+  </dialog>
+  <dialog id="mood-dialog" class="dialog mood-dialog" aria-labelledby="mood-play-title">
+    <div class="dialog-heading"><h2 id="mood-play-title"></h2><button class="icon-close" id="mood-close" aria-label="关闭心情互动">×</button></div>
+    <p id="mood-play-intro"></p>
+    <div class="mood-workbench">
+      <div class="mood-scene"><div id="mood-stage" tabindex="0"><img id="mood-backdrop" alt=""><div id="mood-layers" aria-hidden="true"></div><div id="mood-plots" hidden></div></div><p id="mood-line" aria-live="polite"></p></div>
+      <div class="mood-tools">
+        <fieldset><legend id="mood-choice-label"></legend><div id="mood-choices"></div></fieldset>
+        <fieldset id="mood-plants-panel" hidden><legend>选一种贴纸，再点空位</legend><div id="mood-plants"></div></fieldset>
+        <div id="mood-range-panel" hidden><label for="mood-range" id="mood-range-label"></label><input type="range" id="mood-range" min="0" max="100" step="1"><div id="mood-places"></div><button class="reader-chip" id="mood-stop" type="button" hidden>让风停下</button></div>
+        <div class="mood-controls"><button class="gold-button" id="mood-finish" type="button" disabled>留下这张心情画</button><button class="reader-chip" id="mood-read" type="button">读一页故事</button></div>
+      </div>
+    </div>
+    <div id="mood-outcome" class="mood-outcome" hidden><div><h3>我的心情画</h3><label for="mood-note">留一句话 <small>选填，只随图片带走</small></label><input id="mood-note" maxlength="36" placeholder="我想说……"></div><div class="mood-controls"><button class="reader-chip" id="mood-save" type="button">保存图片</button><button class="ink-button" id="mood-journal" type="button" hidden>去成长手记</button><button class="reader-chip" id="mood-studio" type="button">带到画室继续画</button></div><p id="mood-output-status" role="status"></p></div>
+  </dialog>
+  <dialog id="paint-dialog" class="dialog paint-dialog" aria-labelledby="paint-title">
+    <div class="dialog-heading"><h2 id="paint-title">纸雕拼贴画</h2><button type="button" class="icon-close" id="close-paint" aria-label="关闭画纸">×</button></div>
+    <div class="paint-layout">
+      <div class="painting">
+        <div class="paint-name-row"><label class="paint-name">作品名称 <input id="work-name" maxlength="40" type="text"></label></div>
+        <div class="paper-shelf" id="paper-shelf" aria-label="画纸"></div>
+        <select id="paper" aria-label="画纸" hidden></select>
+        <canvas id="drawing" width="900" height="540" tabindex="0" aria-label="画纸。选中贴纸后可拖动，双指缩放和旋转，或用方向键移动。"></canvas>
+        <div class="canvas-tools"><button class="reader-chip" id="mode-move" aria-pressed="true">移动贴纸</button><button class="reader-chip" id="mode-ink" aria-pressed="false">画笔</button><button class="reader-chip" id="undo">撤销</button><button class="reader-chip" id="redo">重做</button></div>
+        <p id="scene-prompt" class="scene-prompt"></p><details id="paint-recipe" hidden><summary>跟着这三步玩</summary><ol></ol></details>
+      </div>
+      <aside class="material-tray" aria-label="画室工具">
+        <div class="tray-heading"><h3>贴纸盒</h3><button class="reader-chip" id="scene-starter" type="button">加入示例构图</button></div>
+        <div id="sticker-filters" class="sticker-filters" aria-label="贴纸主题"></div>
+        <div id="sticker-list" class="sticker-list"></div>
+        <div id="sticker-controls" class="sticker-controls" hidden>
+          <div class="tray-heading"><strong id="sticker-name"></strong><label>选图层 <select id="sticker-layers"></select></label></div>
+          <div class="sticker-ranges"><label>大小 <input id="sticker-size" type="range" min="6" max="65" step="1"></label><label>角度 <input id="sticker-angle" type="range" min="-180" max="180" step="1"></label></div>
+          <div class="sticker-actions"><button class="reader-chip" id="sticker-mirror" type="button">翻转</button><button class="reader-chip" id="sticker-back" type="button">下移</button><button class="reader-chip" id="sticker-front" type="button">上移</button><button class="reader-chip" id="sticker-copy" type="button">复制</button><button class="reader-chip" id="sticker-remove" type="button">移除</button></div>
+        </div>
+        <div class="paint-tools"><label>画笔 <select id="brush"><option value="line">蜡笔</option><option value="star">星形画笔</option><option value="leaf">叶形画笔</option><option value="boat">船形画笔</option></select></label><div id="palette" role="group" aria-label="画笔颜色"></div></div>
+      </aside>
+    </div>
+    <div class="paint-actions"><button class="reader-chip" id="save-image">导出 PNG</button><button class="reader-chip" id="duplicate-work" hidden>另存一幅</button><button class="reader-chip" id="remove-work" hidden>删除作品</button><button class="ink-button" id="save-work">存入作品册</button></div><p id="paint-status" role="status"></p>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="frame footer-inner"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✦</span><span>童伴微光</span></a><p>学前公益资源 · 可离线阅读和打印</p><a class="back-top" href="#top">回到封面</a></div>
+  </footer>
+
+  <dialog class="dialog postcard-dialog" id="postcard-dialog" aria-labelledby="postcard-title">
+    <div class="dialog-heading"><h2 id="postcard-title">把晚安留在卡片上</h2><button type="button" class="icon-close" data-close aria-label="关闭明信片">×</button></div>
+    <div class="postcard-preview"><img src="assets/valley.webp" alt=""><div><p id="postcard-preview-text">今天的晚安，送给远方的你。</p><span>童伴微光</span></div></div>
+    <label for="postcard-message">想写的一句话</label><input id="postcard-message" maxlength="38" placeholder="今天的晚安，送给远方的你。">
+    <p id="postcard-status" class="form-status" role="status"></p>
+    <button type="button" class="ink-button" id="download-postcard">保存 PNG</button>
+  </dialog>
+
+  <dialog class="dialog lesson-dialog" id="lesson-dialog" aria-labelledby="lesson-title">
+    <div class="dialog-heading"><h2 id="lesson-title">画一盏灯</h2><button type="button" class="icon-close" data-close aria-label="关闭活动卡">×</button></div>
+    <p class="lesson-meta" id="lesson-meta"></p>
+    <div id="lesson-body"></div>
+    <button type="button" class="ink-button" id="print-lesson">打印活动卡</button>
+  </dialog>
+  <dialog class="dialog contents-dialog" id="contents-dialog" aria-labelledby="contents-title">
+    <div class="dialog-heading"><h2 id="contents-title">绘本目录</h2><button type="button" class="icon-close" data-close aria-label="关闭目录">×</button></div>
+    <div id="contents-body"></div>
+  </dialog>
+  <dialog class="dialog practice-dialog" id="practice-dialog" aria-labelledby="practice-title">
+    <div class="dialog-heading"><h2 id="practice-title">一起想一想</h2><button type="button" class="icon-close" data-close aria-label="关闭互动">×</button></div>
+    <p id="practice-question"></p>
+    <div id="practice-choices" class="practice-choices" role="group" aria-label="选择一个想法"></div>
+    <p id="practice-feedback" class="practice-feedback" aria-live="polite" hidden></p>
+  </dialog>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="studio-catalog.js"></script>
+  <script src="journey-catalog.js"></script>
+  <script src="journey-custom.js"></script>
+  <script src="storage.js"></script>
+  <script src="studio-examples.js"></script>
+  <script src="studio.js"></script>
+  <script src="journal.js"></script>
+  <script src="growth.js"></script>
+  <script src="activity-flow.js"></script>
+  <script src="journeys.js"></script>
+  <script src="route-editor.js"></script>
+  <script src="reading-settings.js"></script>
+  <script src="mood.js"></script>
+  <script src="routes.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

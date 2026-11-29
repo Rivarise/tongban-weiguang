@@ -1,0 +1,55 @@
+.mood-dialog {
+  width:min(960px,calc(100% - 24px));background:#16263e;color:#fff2dd;border:1px solid #4d6688;
+}
+.mood-dialog[data-tone="happy"] {background:#244238;border-color:#5d826e}
+.mood-dialog[data-tone="sad"] {background:#203e51;border-color:#638298}
+.mood-dialog[data-tone="anger"] {background:#3d3047;border-color:#846480}
+.mood-dialog .icon-close {color:#fff4df;border-color:#c5aa84}
+#mood-play-intro {color:#f2e4cf;margin:.35rem 0 1rem;max-width:56rem}
+.mood-workbench {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(210px,1fr);gap:clamp(.75rem,2.2vw,1.45rem);align-items:start}
+.mood-scene,.mood-tools {min-width:0}
+#mood-stage {position:relative;isolation:isolate;aspect-ratio:5/3;overflow:hidden;border:1px solid #f3d6a373;border-radius:12px;background:#182d45;touch-action:none;cursor:grab}
+#mood-stage:active {cursor:grabbing}
+#mood-stage[data-game="happy"] {cursor:default;touch-action:pan-y}
+#mood-stage:focus-visible {outline:2px solid #ffdc9a;outline-offset:3px}
+#mood-backdrop,#mood-layers,#mood-plots {position:absolute;inset:0;width:100%;height:100%}
+#mood-backdrop {object-fit:cover;pointer-events:none;user-select:none}
+#mood-layers,#mood-plots {pointer-events:none}
+.mood-layer {position:absolute;left:var(--mood-x);top:var(--mood-y);width:var(--mood-size);transform:translate(-50%,-50%) rotate(var(--mood-angle));display:block;pointer-events:none}
+.mood-layer img {display:block;width:100%;height:auto;filter:drop-shadow(0 3px 4px #1c1a2048);user-select:none}
+.mood-layer[data-mover] img {filter:drop-shadow(0 3px 6px #1c1a206d)}
+#mood-stage[data-game="missing"] .mood-layer[data-mover] img {filter:drop-shadow(0 0 12px #ffcb72a0)}
+#mood-plots button {position:absolute;transform:translate(-50%,-50%);width:17%;aspect-ratio:1.2;min-height:0;padding:0;box-sizing:border-box;border:1px dashed #fdf6deb9;background:#fff4d728;color:#203426;border-radius:12px;pointer-events:auto}
+#mood-plots button:empty::before {content:"+";font-size:1.3rem;color:#293d35}
+#mood-plots button[data-planted]:not([data-planted=""]) {background:transparent;border-color:#fff4d750}
+#mood-plots button[data-planted]:not([data-planted=""])::before {content:none}
+.mood-wind-stick {position:absolute;left:49%;top:35%;height:62%;width:7%;background:linear-gradient(90deg,#987247,#d2b07f);border-radius:16px;box-shadow:1px 4px 5px #20362f40}
+.mood-wind img {position:relative;clip-path:polygon(0 0,100% 0,100% 78%,54% 78%,54% 67%,41% 67%,41% 78%,0 78%);transform-origin:51% 35%;transform:rotate(var(--wind-angle));filter:none}
+.mood-wind[data-blowing="true"] img {animation:mood-spin var(--wind-duration) linear infinite}
+@keyframes mood-spin {from {transform:rotate(0)}to {transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce) {.mood-wind img {animation:none!important}}
+#mood-line {min-height:2.7em;margin:.55rem 0 0;color:#ffdfae;font-size:.93rem}
+.mood-tools fieldset {margin:0 0 .65rem;border:1px solid #e6d5b74d;border-radius:9px;padding:.55rem .65rem}
+.mood-tools legend {color:#ffdeac;padding:0 .25rem;font-weight:650}
+#mood-choices,#mood-plants,#mood-places,.mood-controls {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .45rem}
+.mood-tools .reader-chip,.mood-outcome .reader-chip {background:#f6ebd6;color:#293b55;min-height:36px;padding:.28rem .55rem;font-size:.82rem}
+.mood-tools .reader-chip[aria-pressed="true"] {background:#f3ce89;border-color:#fee4ae;color:#17263c}
+#mood-plants button {display:flex;gap:.22rem;align-items:center}
+#mood-plants img {width:21px;height:21px;object-fit:contain}
+#mood-range-panel {border:1px solid #e6d5b74d;border-radius:9px;padding:.58rem .7rem;margin:0 0 .65rem}
+#mood-range-panel label {display:block;font-weight:650;color:#ffdeac;margin-bottom:.15rem}
+#mood-range {width:100%;margin:.5rem 0 .6rem;accent-color:#f5ce87}
+#mood-stop {margin-top:.4rem}
+.mood-controls #mood-finish {margin:0;min-height:39px;padding:.35rem .66rem;font-size:.89rem}
+#mood-finish:disabled {opacity:.45;cursor:default}
+.mood-outcome {border:1px solid #e6d5b74d;background:#fff1d9;color:#293b55;padding:.8rem .9rem;margin-top:.8rem;border-radius:12px}
+.mood-outcome h3 {font-family:var(--serif);margin:0 0 .38rem}
+.mood-outcome label {display:block;font-size:.91rem;font-weight:650}
+.mood-outcome label small {font-weight:400;color:#685849}
+#mood-note {width:100%;border:1px solid #cbbb9c;border-radius:7px;background:#fffbf4;padding:.55rem .65rem;margin:.3rem 0 .62rem;font:inherit}
+#mood-output-status:empty {display:none}
+@media(max-width:670px) {
+  .mood-workbench {grid-template-columns:1fr;gap:.35rem}
+  #mood-line {min-height:0;margin-bottom:.42rem}
+  #mood-play-intro {font-size:.93rem}
+}
